@@ -41,3 +41,28 @@
 - Recargar conserva la sesión.
 - El reloj usa plazo absoluto y no deriva al volver una pestaña del segundo plano.
 - Localhost funciona sin Internet.
+
+## Alcance de Fase 2
+
+- Configuración separada para juego, tema y eventos.
+- Catálogo validado sin bloquear la partida ante datos ausentes o inválidos.
+- Modos clásico e inmersivo sin modificar el motor.
+- Registro de manejadores por tipo.
+- Una sola intervención activa.
+- Timeout configurable y restauración automática.
+- Overlay independiente sobre el HUD.
+- Evento demostrativo de mensaje sin recursos externos.
+- Cancelación manual y finalización manual desde el Game Master.
+- Recursos multimedia opcionales y tipos reservados sin reproducción activa.
+
+## Alcance de Fase 3
+
+- IndexedDB para almacenamiento persistente de archivos y metadatos.
+- Audio ambiental controlado desde el Game Master.
+- Bibliotecas dinámicas de vídeo, voz y efectos.
+- Volúmenes independientes y ducking ambiental.
+- Fragmentos configurables con sincronización y persistencia.
+- Selección aleatoria manual de recursos y eventos habilitados.
+- Efectos visuales temporales, cuenta falsa y secuencias de finalización.
+- Etapas preparadas pero desactivadas.
+- Controles de emergencia para restaurar HUD y detener reproducciones.

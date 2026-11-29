@@ -53,3 +53,37 @@ Para ejecutar bajo un subdirectorio, abrir las páginas y recursos mediante ruta
 ## Tema provisional
 
 El proyecto utiliza valores provisionales de Proyecto NÉMESIS: negro, rojo y gris, con 45 minutos y siete fragmentos configurables. La temática no está acoplada al motor.
+
+## Intervenciones visuales — Fase 2
+
+El panel incluye el catálogo configurado en `config/events.json` y dos modos:
+
+- **Clásico:** desactiva eventos opcionales y conserva solo los controles básicos.
+- **Inmersivo:** permite iniciar eventos habilitados desde el catálogo.
+
+La infraestructura actual incluye un evento demostrativo de tipo `message`. Se inicia desde el panel, permanece activo durante `durationMs` y puede finalizarse o cancelarse manualmente. El contenido se muestra temporalmente sobre el HUD sin modificar el reloj real.
+
+Los recursos multimedia no son obligatorios. Los tipos `video`, `audio`, `ascii`, `glitch`, `alarm`, `fake_countdown` y `time_penalty` están preparados como contratos reservados, pero no tienen reproducción activa en esta fase.
+
+### Añadir un evento de texto
+
+1. Añadir una entrada a `config/events.json`.
+2. Usar `"type": "message"`.
+3. Definir `id`, `name`, `message`, `fallbackText`, `durationMs`, `enabled`, `hideHUD`, `pauseTimer` y `timePenalty`.
+4. Usar `pauseTimer: false` y `timePenalty: 0` mientras se utilice la infraestructura de Fase 2.
+5. Mantener rutas locales relativas si se añade `source` más adelante.
+
+Los mensajes se renderizan como texto. No se interpreta HTML.
+
+## Multimedia de Fase 3
+
+Desde el panel administrativo pueden cargarse pistas ambientales, vídeos, voces, efectos sonoros y recursos opcionales de victoria o derrota. Los archivos se conservan en IndexedDB del navegador; no se transmiten a servidores.
+
+1. Abrir `admin.html`.
+2. Pulsar **Habilitar audio** o **Habilitar vídeo** para autorizar reproducciones manualmente.
+3. Usar **Cargar/Reemplazar** dentro de cada biblioteca.
+4. Asignar un nombre descriptivo antes o después de cargar el archivo.
+5. Los vídeos se reproducen sobre el HUD; voces y efectos se reproducen en el panel administrativo.
+6. Los controles de emergencia pueden cancelar vídeo, efectos, cuenta falsa y reproducciones.
+
+Los recursos comienzan vacíos. IndexedDB puede limpiarse desde el botón de eliminación total o mediante las herramientas del navegador.

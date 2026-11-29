@@ -1,1 +1,14 @@
-[]
+[
+  {
+    "id": "nemesis_message_demo",
+    "name": "Mensaje de demostración",
+    "type": "message",
+    "fallbackText": "Acceso no autorizado.",
+    "message": "NÉMESIS HA DETECTADO UNA ANOMALÍA",
+    "hideHUD": false,
+    "pauseTimer": false,
+    "timePenalty": 0,
+    "durationMs": 8000,
+    "enabled": true
+  }
+]

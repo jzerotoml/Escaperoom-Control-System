@@ -11,19 +11,6 @@
 </head>
 <body>
   <main class="hud" aria-label="Temporizador de partida">
-    <header class="hud__brand">
-      <div class="hud__identity">
-        <span class="hud__signal" id="connectionIndicator" aria-hidden="true"></span>
-        <div>
-          <span id="sessionName" class="hud__title">PROYECTO NÉMESIS</span>
-          <span class="hud__subtitle">EL CÓDIGO DE LOS SIETE</span>
-        </div>
-      </div>
-      <div class="hud__system">
-        <span>ESTADO DEL SISTEMA</span>
-        <strong id="stateHeader">ESPERA</strong>
-      </div>
-    </header>
 
     <section class="hud__clock" aria-live="polite" aria-atomic="true">
       <span class="hud__time-label">TIEMPO RESTANTE</span>
@@ -41,11 +28,22 @@
       </div>
     </section>
 
-    <footer class="hud__footer">
-      <span>NÉMESIS v2.0</span>
-      <button id="fullscreenButton" class="hud__fullscreen" type="button">Activar pantalla completa</button>
-      <span>ACCESO RESTRINGIDO</span>
-    </footer>
+    <section id="fragmentHud" class="hud__fragments" aria-label="Fragmentos recuperados">
+      <div class="hud__fragments-meta">
+        <span>FRAGMENTOS</span>
+        <output id="fragmentHudCount">0 / 7</output>
+      </div>
+      <div id="fragmentHudSegments" class="hud__fragment-segments"></div>
+    </section>
+
+    <section id="eventOverlay" class="event-overlay" hidden aria-live="assertive" aria-atomic="true">
+      <div class="event-overlay__frame">
+        <p id="eventOverlayStatus" class="event-overlay__status"></p>
+        <h2 id="eventOverlayTitle" class="event-overlay__title"></h2>
+        <p id="eventOverlayMessage" class="event-overlay__message"></p>
+        <video id="hudVideo" class="event-overlay__video" playsinline></video>
+      </div>
+    </section>
   </main>
   <script type="module" src="./js/controllers/hudController.js"></script>
 </body>

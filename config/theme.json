@@ -1,9 +1,13 @@
 {
   "id": "nemesis",
   "colors": {
-    "background": "#090909",
-    "foreground": "#f4f1ed",
-    "accent": "#c51f2a",
-    "muted": "#9a9692"
+    "background": "#080808",
+    "panel": "#141414",
+    "primary": "#FF2020",
+    "secondary": "#8B0000",
+    "text": "#E0E0E0",
+    "muted": "#A0A0A0",
+    "success": "#4ADE80",
+    "warning": "#FFB020"
   }
 }

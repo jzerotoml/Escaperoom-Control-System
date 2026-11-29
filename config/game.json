@@ -3,5 +3,7 @@
   "defaultDurationMinutes": 45,
   "defaultFragmentCount": 7,
   "timePenaltySeconds": 60,
-  "theme": "nemesis"
+  "theme": "nemesis",
+  "mode": "classic",
+  "modes": ["classic", "immersive"]
 }

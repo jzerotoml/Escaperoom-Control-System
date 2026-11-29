@@ -11,3 +11,105 @@
     forced-color-adjust: auto;
   }
 }
+
+.event-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background:
+    linear-gradient(rgba(255,32,32,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,32,32,0.018) 1px, transparent 1px),
+    rgba(8,8,8,0.96);
+  background-size: 3px 3px, 3px 3px, 100% 100%;
+  padding: clamp(24px, 6vw, 96px);
+}
+
+.event-overlay[hidden] { display: none; }
+
+.event-overlay__frame {
+  width: min(1180px, 92vw);
+  border: 1px solid var(--color-secondary);
+  border-left: 5px solid var(--color-primary);
+  border-radius: 3px;
+  background: rgba(20,20,20,0.94);
+  box-shadow: 0 20px 80px rgba(0,0,0,0.82);
+  padding: clamp(28px, 5vw, 72px);
+  text-align: center;
+}
+
+.event-overlay__status {
+  margin: 0 0 20px;
+  color: var(--color-primary);
+  font-family: var(--font-digital);
+  font-size: clamp(11px, 1vw, 18px);
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+.event-overlay__title {
+  margin: 0 0 clamp(18px, 3vh, 36px);
+  color: var(--color-muted);
+  font-family: var(--font-digital);
+  font-size: clamp(14px, 1.5vw, 26px);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.event-overlay__message {
+  margin: 0;
+  color: var(--color-text);
+  font-family: var(--font-digital);
+  font-size: clamp(24px, 4.2vw, 72px);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  text-wrap: balance;
+  text-transform: uppercase;
+}
+
+body.is-hud-hidden .hud__brand,
+body.is-hud-hidden .hud__clock,
+body.is-hud-hidden .hud__progress-wrap,
+body.is-hud-hidden .hud__footer {
+  visibility: hidden;
+}
+
+.event-overlay__video {
+  display: none;
+  width: 100%;
+  max-height: 72vh;
+  margin-top: 18px;
+  border: 1px solid var(--surface-border);
+  background: #000;
+  object-fit: contain;
+}
+
+.event-overlay.is-video .event-overlay__video { display: block; }
+.event-overlay.is-video .event-overlay__title,
+.event-overlay.is-video .event-overlay__message { display: none; }
+
+.hud.is-glitch,
+body.is-effect-glitch .hud {
+  filter: contrast(1.12) saturate(0.85);
+}
+
+.hud.is-interference,
+body.is-effect-interference .hud {
+  background:
+    repeating-linear-gradient(0deg, rgba(255,32,32,0.055) 0 2px, transparent 2px 6px),
+    var(--color-bg);
+}
+
+.hud.is-signal-lost,
+body.is-effect-signal-lost .hud {
+  filter: grayscale(0.85) contrast(1.25);
+  opacity: 0.72;
+}
+
+body.is-effect-emergency .hud::before {
+  border-color: var(--color-primary);
+  box-shadow: inset 0 0 30px rgba(255,32,32,0.08);
+}

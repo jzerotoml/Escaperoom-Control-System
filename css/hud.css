@@ -19,7 +19,7 @@ body {
   height: 100%;
   min-height: 360px;
   display: grid;
-  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  grid-template-rows: minmax(0, 1fr) auto auto auto;
   align-items: center;
   padding: clamp(16px, 3vw, 48px) clamp(24px, 5vw, 96px) clamp(12px, 2vw, 32px);
   text-align: center;
@@ -244,6 +244,41 @@ body.is-finished .hud__system strong { color: var(--color-primary); }
 
 @media (prefers-reduced-motion: reduce) {
   .hud__progress-bar { transition: none; }
+}
+
+.hud__fragments {
+  width: min(720px, 70%);
+  justify-self: center;
+  margin: 8px 0 18px;
+}
+
+.hud__fragments-meta {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  color: var(--color-muted);
+  font-family: var(--font-digital);
+  font-size: clamp(9px, 0.72vw, 13px);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.hud__fragment-segments {
+  display: grid;
+  grid-template-columns: repeat(var(--fragment-count, 7), 1fr);
+  gap: clamp(4px, 0.5vw, 8px);
+}
+
+.hud__fragment-segments span {
+  height: clamp(6px, 0.6vw, 10px);
+  border: 1px solid var(--surface-border);
+  background: #242424;
+}
+
+.hud__fragment-segments span.is-filled {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  box-shadow: 0 0 10px rgba(255,32,32,0.16);
 }
 
 @media (max-width: 720px), (max-height: 520px) {

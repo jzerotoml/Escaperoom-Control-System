@@ -12,22 +12,26 @@
 
 ## Fase 2 — Infraestructura modular
 
-- [ ] F2-T01: separar configuración de juego, tema y eventos.
-- [ ] F2-T02: incorporar modo clásico e inmersivo.
-- [ ] F2-T03: implementar EventManager.
-- [ ] F2-T04: implementar capa overlay.
-- [ ] F2-T05: implementar contrato multimedia y manejadores.
-- [ ] F2-T06: ampliar el panel con catálogo.
-- [ ] F2-T07: validar esquema y recursos.
+- [ ] F2-T01: separar configuración de juego, tema y eventos. Implementación disponible; pendiente comprobación manual.
+- [ ] F2-T02: incorporar modo clásico e inmersivo. Implementación disponible; pendiente comprobación manual.
+- [ ] F2-T03: implementar EventManager. Implementación disponible; pendiente comprobación manual.
+- [ ] F2-T04: implementar capa overlay. Implementación disponible; pendiente comprobación manual.
+- [ ] F2-T05: implementar contrato multimedia y manejadores. Contratos reservados disponibles; reproducción diferida a Fase 3.
+- [ ] F2-T06: ampliar el panel con catálogo y evento demostrativo. Implementación disponible; pendiente comprobación manual.
+- [ ] F2-T07: validar esquema y recursos. Validación básica disponible; recursos finales diferidos.
 
 ## Fase 3 — Inmersión y entrega
 
-- [ ] F3-T01: vídeo y audio con fallbacks.
-- [ ] F3-T02: transmisiones y mensajes.
-- [ ] F3-T03: efectos visuales inmersivos seguros.
-- [ ] F3-T04: penalización real confirmada.
-- [ ] F3-T05: fragmentos configurables.
-- [ ] F3-T06: victoria y derrota.
-- [ ] F3-T07: comprobación de recursos.
-- [ ] F3-T08: caché offline opcional.
-- [ ] F3-T09: regresión final y checklist.
+- [ ] F03-T01 — Multimedia Storage. Implementación completa; validación manual pendiente.
+- [ ] F03-T02 — Ambient Audio. Implementación completa; validación manual pendiente.
+- [ ] F03-T03 — Video Library. Implementación completa; validación manual pendiente.
+- [ ] F03-T04 — Voice Library. Implementación completa; validación manual pendiente.
+- [ ] F03-T05 — Sound Effects Library. Implementación completa; validación manual pendiente.
+- [ ] F03-T06 — Audio Management. Implementación completa; validación manual pendiente.
+- [ ] F03-T07 — Fragment Progress. Implementación completa; validación manual pendiente.
+- [ ] F03-T08 — Random Events. Implementación completa; validación manual pendiente.
+- [ ] F03-T09 — Visual Effects. Implementación completa; validación manual pendiente.
+- [ ] F03-T10 — Fake Countdown. Implementación completa; validación manual pendiente.
+- [ ] F03-T11 — Stage System. Preparado y desactivado; validación manual pendiente.
+- [ ] F03-T12 — Victory and Defeat. Implementación completa; validación manual pendiente.
+- [ ] F03-T13 — Emergency Controls. Implementación completa; validación manual pendiente.

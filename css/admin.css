@@ -218,6 +218,10 @@ body {
   border-color: var(--surface-border);
 }
 
+.button--danger {
+  border-left: 3px solid var(--color-primary);
+}
+
 .button.adjust[data-seconds^="-"] {
   border-left: 3px solid var(--color-warning);
 }
@@ -284,6 +288,47 @@ body {
   text-align: right;
 }
 
+.panel--events {
+  grid-column: 1 / -1;
+  min-height: 190px;
+}
+
+.event-mode,
+.event-catalog {
+  display: grid;
+  grid-template-columns: 110px minmax(180px, 320px);
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  color: var(--color-muted);
+  font-family: var(--font-digital);
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.event-mode select,
+.event-catalog select {
+  min-height: 42px;
+  border: 1px solid #404040;
+  border-radius: 3px;
+  background: #0b0b0b;
+  color: var(--color-text);
+  padding: 8px 10px;
+  font-family: var(--font-ui);
+}
+
+.event-status {
+  min-height: 24px;
+  margin: 12px 0;
+  color: var(--color-muted);
+  font-family: var(--font-digital);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+
+.event-status.is-active { color: var(--color-primary); }
+.event-status.is-error { color: var(--color-warning); }
+
 @media (max-width: 820px) {
   .admin {
     grid-template-columns: 1fr;
@@ -309,4 +354,160 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .button,
   .hud__progress-bar { transition: none; }
+}
+
+.panel--fragments,
+.panel--audio,
+.panel--audio-volumes,
+.panel--library,
+.panel--random,
+.panel--effects,
+.panel--fake,
+.panel--stage,
+.panel--final,
+.panel--emergency {
+  grid-column: span 1;
+}
+
+.panel--library,
+.panel--final,
+.panel--emergency,
+.panel--random,
+.panel--stage {
+  grid-column: 1 / -1;
+}
+
+.fragment-summary {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.fragment-summary output {
+  margin-right: auto;
+  color: var(--color-primary);
+  font-family: var(--font-digital);
+  font-size: clamp(24px, 4vw, 42px);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.fragment-summary input,
+.effect-row input,
+.fake-time input {
+  min-height: 38px;
+  width: 74px;
+  border: 1px solid #404040;
+  border-radius: 3px;
+  background: #0b0b0b;
+  color: var(--color-text);
+  padding: 6px 8px;
+  text-align: center;
+  font-family: var(--font-digital);
+}
+
+.fragment-segments {
+  display: grid;
+  grid-template-columns: repeat(var(--fragment-count, 7), 1fr);
+  gap: 6px;
+  margin: 12px 0 16px;
+}
+
+.fragment-segments span {
+  height: 12px;
+  border: 1px solid var(--surface-border);
+  background: #242424;
+}
+
+.fragment-segments span.is-filled {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+}
+
+.media-library {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.media-slot {
+  display: grid;
+  grid-template-columns: minmax(120px, 1fr) minmax(160px, 1.4fr) 34px repeat(4, auto);
+  align-items: center;
+  gap: 7px;
+  min-height: 58px;
+  border: 1px solid var(--surface-border);
+  border-radius: 3px;
+  background: rgba(8,8,8,0.38);
+  padding: 8px;
+}
+
+.media-slot__name,
+.media-slot__file {
+  min-height: 38px;
+  border: 1px solid #404040;
+  border-radius: 3px;
+  background: #0b0b0b;
+  color: var(--color-text);
+  padding: 6px 8px;
+}
+
+.media-slot__file { display: none; }
+
+.media-slot__meta {
+  color: var(--color-muted);
+  font-family: var(--font-digital);
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.media-slot--single {
+  grid-template-columns: minmax(120px, 1fr) minmax(160px, 1.4fr) 34px auto auto auto;
+  margin-bottom: 10px;
+}
+
+.audio-enable { margin-bottom: 10px; }
+.ambient-controls { margin-bottom: 8px; }
+
+.check-row,
+.effect-row,
+.volume-control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0;
+  color: var(--color-muted);
+  font-family: var(--font-digital);
+  font-size: 12px;
+}
+
+.volume-control {
+  display: grid;
+  grid-template-columns: 90px 1fr;
+}
+
+.volume-control input { width: 100%; accent-color: var(--color-primary); }
+.effect-row input { width: 84px; }
+
+.end-libraries {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.end-libraries h3 {
+  margin: 0 0 8px;
+  color: var(--color-muted);
+  font-size: 13px;
+  text-transform: uppercase;
+}
+
+@media (max-width: 820px) {
+  .media-slot,
+  .media-slot--single {
+    grid-template-columns: 1fr;
+  }
+  .end-libraries { grid-template-columns: 1fr; }
 }

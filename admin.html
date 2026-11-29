@@ -60,6 +60,158 @@
         <div><dt>Sesión</dt><dd id="sessionId">—</dd></div>
       </dl>
     </section>
+
+    <section class="panel panel--events" aria-labelledby="eventsHeading">
+      <h2 id="eventsHeading">Intervenciones</h2>
+      <label class="event-mode" for="eventMode">
+        Modo
+        <select id="eventMode">
+          <option value="classic">Clásico</option>
+          <option value="immersive">Inmersivo</option>
+        </select>
+      </label>
+      <label class="event-catalog" for="eventCatalog">
+        Evento disponible
+        <select id="eventCatalog"></select>
+      </label>
+      <p id="eventStatus" class="event-status" role="status">Sin intervención activa</p>
+      <div class="controls event-controls">
+        <button id="startEventButton" class="button button--primary" type="button">Iniciar evento</button>
+        <button id="finishEventButton" class="button" type="button" disabled>Finalizar</button>
+        <button id="cancelEventButton" class="button button--danger" type="button" disabled>Cancelar emergencia</button>
+      </div>
+    </section>
+
+    <section class="panel panel--fragments" aria-labelledby="fragmentsHeading">
+      <h2 id="fragmentsHeading">Progreso de fragmentos</h2>
+      <div class="fragment-summary">
+        <output id="fragmentCount">0 / 7</output>
+        <input id="fragmentTotal" type="number" min="1" max="99" value="7" aria-label="Total de fragmentos">
+        <span>total</span>
+      </div>
+      <div id="fragmentSegments" class="fragment-segments" aria-label="Progreso de fragmentos"></div>
+      <div class="controls">
+        <button id="fragmentMinus" class="button" type="button">− Restar fragmento</button>
+        <button id="fragmentPlus" class="button button--primary" type="button">+ Añadir fragmento</button>
+      </div>
+    </section>
+
+    <section class="panel panel--audio" aria-labelledby="ambientHeading">
+      <h2 id="ambientHeading">Audio ambiental</h2>
+      <div class="controls audio-enable">
+        <button id="enableAudioButton" class="button" type="button">Habilitar audio</button>
+        <button id="enableVideoButton" class="button" type="button">Habilitar vídeo</button>
+      </div>
+      <div id="ambientSlot" class="media-slot media-slot--single"></div>
+      <div class="ambient-controls controls">
+        <button id="ambientPlay" class="button" type="button" disabled>Reproducir</button>
+        <button id="ambientPause" class="button" type="button" disabled>Pausar</button>
+        <button id="ambientStop" class="button" type="button" disabled>Detener</button>
+        <button id="ambientMute" class="button" type="button">Silenciar</button>
+      </div>
+      <label class="check-row"><input id="ambientLoop" type="checkbox"> Reproducción en bucle</label>
+    </section>
+
+    <section class="panel panel--audio-volumes" aria-labelledby="volumesHeading">
+      <h2 id="volumesHeading">Gestión de audio</h2>
+      <label class="volume-control">Ambient <input id="volumeAmbient" type="range" min="0" max="100" value="70"></label>
+      <label class="volume-control">Voice <input id="volumeVoice" type="range" min="0" max="100" value="80"></label>
+      <label class="volume-control">Efectos <input id="volumeSfx" type="range" min="0" max="100" value="80"></label>
+      <label class="volume-control">Vídeo <input id="volumeVideo" type="range" min="0" max="100" value="80"></label>
+      <p id="audioStatus" class="event-status">Sin recursos multimedia cargados</p>
+    </section>
+
+    <section class="panel panel--library" aria-labelledby="videosHeading">
+      <h2 id="videosHeading">Biblioteca de vídeos</h2>
+      <div id="videoLibrary" class="media-library"></div>
+      <div class="controls">
+        <button id="addVideoButton" class="button" type="button">Añadir espacio</button>
+        <button id="randomVideoButton" class="button" type="button">Vídeo aleatorio</button>
+        <button id="cancelVideoButton" class="button button--danger" type="button">Cancelar vídeo</button>
+      </div>
+    </section>
+
+    <section class="panel panel--library" aria-labelledby="voicesHeading">
+      <h2 id="voicesHeading">Biblioteca de voces</h2>
+      <div id="voiceLibrary" class="media-library"></div>
+      <div class="controls">
+        <button id="addVoiceButton" class="button" type="button">Añadir espacio</button>
+        <button id="randomVoiceButton" class="button" type="button">Voz aleatoria</button>
+      </div>
+    </section>
+
+    <section class="panel panel--library" aria-labelledby="sfxHeading">
+      <h2 id="sfxHeading">Efectos sonoros</h2>
+      <div id="sfxLibrary" class="media-library"></div>
+      <div class="controls">
+        <button id="addSfxButton" class="button" type="button">Añadir espacio</button>
+        <button id="randomSfxButton" class="button" type="button">Efecto aleatorio</button>
+      </div>
+    </section>
+
+    <section class="panel panel--random" aria-labelledby="randomHeading">
+      <h2 id="randomHeading">Selección aleatoria</h2>
+      <p id="randomStatus" class="event-status">La selección aleatoria es manual.</p>
+      <div class="controls">
+        <button id="randomSpecialButton" class="button" type="button">Evento especial aleatorio</button>
+      </div>
+    </section>
+
+    <section class="panel panel--effects" aria-labelledby="effectsHeading">
+      <h2 id="effectsHeading">Efectos visuales</h2>
+      <label class="effect-row">Duración (s) <input id="effectDuration" type="number" min="1" max="300" value="10"></label>
+      <div class="controls">
+        <button class="button effect-button" data-effect="glitch" type="button">Glitch</button>
+        <button class="button effect-button" data-effect="interference" type="button">Interferencia</button>
+        <button class="button effect-button" data-effect="signal-lost" type="button">Pérdida de señal</button>
+        <button class="button button--danger" id="emergencyEffect" type="button">Estado de emergencia</button>
+        <button class="button" id="cancelEffectButton" type="button">Cancelar efecto</button>
+      </div>
+    </section>
+
+    <section class="panel panel--fake" aria-labelledby="fakeHeading">
+      <h2 id="fakeHeading">Cuenta regresiva falsa</h2>
+      <label class="effect-row">Tiempo falso <input id="fakeTime" type="text" value="05:00" placeholder="MM:SS"></label>
+      <label class="effect-row">Duración (s) <input id="fakeDuration" type="number" min="1" max="300" value="10"></label>
+      <div class="controls">
+        <button id="startFakeButton" class="button button--primary" type="button">Activar</button>
+        <button id="cancelFakeButton" class="button" type="button">Cancelar</button>
+      </div>
+    </section>
+
+    <section class="panel panel--stage" aria-labelledby="stageHeading">
+      <h2 id="stageHeading">Sistema de etapas</h2>
+      <p class="event-status">Desactivado por defecto. La configuración se conserva en <code>config/stages.json</code>.</p>
+      <label class="check-row"><input id="stageEnabled" type="checkbox" disabled> Habilitar etapas futuras</label>
+    </section>
+
+    <section class="panel panel--final" aria-labelledby="finalHeading">
+      <h2 id="finalHeading">Victoria y derrota</h2>
+      <div class="end-libraries">
+        <div>
+          <h3>Victoria</h3>
+          <div id="victoryLibrary" class="media-library"></div>
+        </div>
+        <div>
+          <h3>Derrota</h3>
+          <div id="defeatLibrary" class="media-library"></div>
+        </div>
+      </div>
+      <div class="controls">
+        <button id="victoryButton" class="button button--primary" type="button">Activar victoria</button>
+        <button id="defeatButton" class="button button--danger" type="button">Activar derrota</button>
+      </div>
+    </section>
+
+    <section class="panel panel--emergency" aria-labelledby="emergencyHeading">
+      <h2 id="emergencyHeading">Controles de emergencia</h2>
+      <div class="controls">
+        <button id="restoreHudButton" class="button" type="button">Restaurar HUD</button>
+        <button id="stopMediaButton" class="button" type="button">Detener multimedia</button>
+        <button id="muteAllButton" class="button" type="button">Silenciar todo</button>
+        <button id="clearMediaButton" class="button button--danger" type="button">Eliminar todos los recursos</button>
+      </div>
+    </section>
   </main>
   <script type="module" src="./js/controllers/adminController.js"></script>
 </body>
