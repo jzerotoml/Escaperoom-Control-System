@@ -1,0 +1,13 @@
+/* Reserved for future HUD interventions. Base scan lines stay subtle and static. */
+.hud {
+  --scan-opacity: 0.018;
+}
+
+@media (forced-colors: active) {
+  .hud,
+  .admin,
+  .panel,
+  .hud__progress {
+    forced-color-adjust: auto;
+  }
+}

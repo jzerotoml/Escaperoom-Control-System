@@ -1,0 +1,9 @@
+{
+  "id": "nemesis",
+  "colors": {
+    "background": "#090909",
+    "foreground": "#f4f1ed",
+    "accent": "#c51f2a",
+    "muted": "#9a9692"
+  }
+}

@@ -1,0 +1,262 @@
+* { box-sizing: border-box; }
+
+html, body { width: 100%; height: 100%; margin: 0; }
+
+body {
+  overflow: hidden;
+  background:
+    linear-gradient(rgba(255,255,255,0.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.012) 1px, transparent 1px),
+    radial-gradient(circle at 50% 48%, #1b1b1b 0, var(--color-bg) 62%);
+  background-size: 4px 4px, 4px 4px, 100% 100%;
+  color: var(--color-text);
+  font-family: var(--font-ui);
+}
+
+.hud {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 360px;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  padding: clamp(16px, 3vw, 48px) clamp(24px, 5vw, 96px) clamp(12px, 2vw, 32px);
+  text-align: center;
+  isolation: isolate;
+}
+
+.hud::before,
+.hud::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.hud::before {
+  inset: clamp(12px, 1.8vw, 28px);
+  border: var(--border-width) solid var(--surface-border);
+  clip-path: polygon(0 18px, 18px 0, calc(100% - 18px) 0, 100% 18px,
+                     100% calc(100% - 18px), calc(100% - 18px) 100%, 18px 100%, 0 calc(100% - 18px));
+}
+
+.hud::after {
+  left: clamp(24px, 5vw, 96px);
+  right: clamp(24px, 5vw, 96px);
+  bottom: clamp(58px, 7vh, 90px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--metal-highlight), transparent);
+}
+
+.hud__brand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 64px;
+  padding: 8px 0 16px;
+  border-bottom: var(--border-width) solid var(--surface-border);
+  color: var(--color-muted);
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.hud__identity {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.hud__identity > div {
+  display: grid;
+  gap: 3px;
+}
+
+.hud__title {
+  color: var(--color-text);
+  font-size: clamp(16px, 1.45vw, 28px);
+  font-weight: 800;
+  letter-spacing: 0.18em;
+}
+
+.hud__subtitle {
+  color: var(--color-muted);
+  font-size: clamp(9px, 0.78vw, 15px);
+  letter-spacing: 0.32em;
+}
+
+.hud__system {
+  display: grid;
+  justify-items: end;
+  gap: 4px;
+  font-size: clamp(8px, 0.72vw, 13px);
+  letter-spacing: 0.16em;
+}
+
+.hud__system strong {
+  color: var(--color-success);
+  font-family: var(--font-digital);
+  font-size: clamp(11px, 0.88vw, 16px);
+  letter-spacing: 0.08em;
+}
+
+.hud__signal {
+  position: relative;
+  width: 12px;
+  height: 12px;
+  flex: 0 0 auto;
+  border: 1px solid var(--color-muted);
+  border-radius: 50%;
+  background: #5c5c5c;
+  box-shadow: 0 0 0 4px rgba(224,224,224,0.025);
+}
+
+.hud__signal.is-connected {
+  border-color: var(--color-success);
+  background: var(--color-success);
+  box-shadow: 0 0 12px rgba(74,222,128,0.32);
+}
+
+.hud__clock {
+  position: relative;
+  display: grid;
+  gap: clamp(8px, 1.4vh, 18px);
+  align-content: center;
+  min-height: 0;
+  margin: clamp(8px, 2vh, 24px) 0;
+  padding: clamp(12px, 2vh, 24px) 0;
+}
+
+.hud__clock::before,
+.hud__clock::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: clamp(20px, 7vw, 120px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-secondary));
+}
+
+.hud__clock::before { left: 0; }
+.hud__clock::after {
+  right: 0;
+  transform: rotate(180deg);
+}
+
+.hud__time-label,
+.hud__progress-meta {
+  color: var(--color-muted);
+  font-family: var(--font-digital);
+  font-size: clamp(12px, 1vw, 18px);
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+.hud__time {
+  font-family: var(--font-digital);
+  font-size: clamp(78px, 14.5vw, 244px);
+  font-weight: 700;
+  line-height: 0.82;
+  letter-spacing: -0.085em;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-primary);
+  text-shadow:
+    0 0 18px rgba(255,32,32,0.16),
+    0 4px 0 rgba(139,0,0,0.28);
+}
+
+.hud__state {
+  min-height: 1.4em;
+  color: var(--color-muted);
+  font-size: clamp(16px, 1.8vw, 32px);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.hud__progress-wrap { width: 100%; }
+
+.hud__progress-meta {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: clamp(6px, 1vh, 12px);
+  font-size: clamp(9px, 0.72vw, 13px);
+  letter-spacing: 0.12em;
+}
+
+.hud__progress {
+  width: 100%;
+  height: clamp(12px, 1.15vw, 20px);
+  overflow: hidden;
+  border: 1px solid var(--surface-border);
+  border-radius: 2px;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 22px, rgba(255,255,255,0.08) 22px 24px),
+    #1d1d1d;
+  box-shadow: inset 0 2px 5px rgba(0,0,0,0.6);
+}
+
+.hud__progress-bar {
+  width: 100%;
+  height: 100%;
+  border-right: 2px solid var(--color-text);
+  background:
+    linear-gradient(90deg, var(--color-secondary), var(--color-primary));
+  transition: width 250ms linear;
+}
+
+.hud__footer {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  min-height: 44px;
+  padding-top: 8px;
+  color: var(--color-muted);
+  font-family: var(--font-digital);
+  font-size: clamp(8px, 0.72vw, 13px);
+  letter-spacing: 0.16em;
+}
+
+.hud__footer span:first-child { justify-self: start; }
+.hud__footer span:last-child { justify-self: end; }
+
+.hud__fullscreen {
+  justify-self: center;
+  border: 1px solid var(--surface-border);
+  border-radius: 2px;
+  background: rgba(20,20,20,0.82);
+  color: var(--color-muted);
+  padding: 7px 10px;
+  font: 700 clamp(9px, 0.7vw, 12px)/1 var(--font-ui);
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+
+.hud__fullscreen:focus-visible { outline: 2px solid var(--color-text); outline-offset: 3px; }
+
+body.is-critical .hud__time {
+  color: var(--color-warning);
+  text-shadow: 0 0 18px rgba(255,176,32,0.18);
+}
+body.is-finished .hud__time { color: var(--color-primary); }
+body.is-finished .hud__state { color: var(--color-text); }
+body.is-finished .hud__system strong { color: var(--color-primary); }
+
+@media (prefers-reduced-motion: reduce) {
+  .hud__progress-bar { transition: none; }
+}
+
+@media (max-width: 720px), (max-height: 520px) {
+  .hud {
+    grid-template-rows: auto minmax(0, 1fr) auto auto;
+    padding: 12px 18px;
+  }
+  .hud__brand { min-height: 48px; }
+  .hud__system { display: none; }
+  .hud__clock { margin: 4px 0; }
+  .hud__clock::before,
+  .hud__clock::after { display: none; }
+  .hud__time { font-size: clamp(68px, 18vw, 150px); }
+  .hud__footer span { display: none; }
+  .hud__footer { grid-template-columns: 1fr; }
+}

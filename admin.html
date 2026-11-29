@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Game Master — Escape Room</title>
+  <link rel="stylesheet" href="./css/theme.css">
+  <link rel="stylesheet" href="./css/admin.css">
+</head>
+<body>
+  <main class="admin">
+    <header class="admin__header">
+      <div>
+        <p class="eyebrow">Autoridad de la partida</p>
+        <h1>Game Master</h1>
+        <p class="admin__context">NÉMESIS <span>/</span> Terminal de control</p>
+      </div>
+      <button id="openHudButton" class="button button--secondary" type="button">Abrir HUD</button>
+    </header>
+
+    <section class="panel panel--clock" aria-labelledby="clockHeading">
+      <h2 id="clockHeading">Reloj real</h2>
+      <output id="timeDisplay" class="admin__time">45:00</output>
+      <p id="stateDisplay" class="status">Inactiva</p>
+      <p id="warningDisplay" class="warning" role="status"></p>
+    </section>
+
+    <section class="panel" aria-labelledby="controlsHeading">
+      <h2 id="controlsHeading">Controles</h2>
+      <div class="controls">
+        <button id="startButton" class="button button--primary" type="button">Iniciar</button>
+        <button id="pauseButton" class="button" type="button">Pausar</button>
+        <button id="resumeButton" class="button" type="button">Reanudar</button>
+        <button id="resetButton" class="button" type="button">Reiniciar</button>
+      </div>
+      <div class="duration-grid">
+        <label>
+          Duración
+          <input id="durationInput" type="number" min="1" max="1440" step="1" value="45">
+          <span>minutos</span>
+        </label>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="adjustHeading">
+      <h2 id="adjustHeading">Ajustar tiempo</h2>
+      <div class="controls">
+        <button class="button adjust" data-seconds="-60" type="button">−1 min</button>
+        <button class="button adjust" data-seconds="-10" type="button">−10 s</button>
+        <button class="button adjust" data-seconds="10" type="button">+10 s</button>
+        <button class="button adjust" data-seconds="60" type="button">+1 min</button>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="sessionHeading">
+      <h2 id="sessionHeading">Sesión</h2>
+      <dl class="session-data">
+        <div><dt>Estado</dt><dd id="sessionState">idle</dd></div>
+        <div><dt>Revisión</dt><dd id="revision">0</dd></div>
+        <div><dt>Sesión</dt><dd id="sessionId">—</dd></div>
+      </dl>
+    </section>
+  </main>
+  <script type="module" src="./js/controllers/adminController.js"></script>
+</body>
+</html>

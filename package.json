@@ -1,0 +1,9 @@
+{
+  "name": "escaperoom-control-system",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "check": "node --check js/core/timer.js && node --check js/core/gameState.js && node --check js/core/storage.js && node --check js/core/communication.js && node --check js/controllers/adminController.js && node --check js/controllers/hudController.js"
+  }
+}

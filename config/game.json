@@ -1,0 +1,7 @@
+{
+  "name": "Proyecto NÉMESIS",
+  "defaultDurationMinutes": 45,
+  "defaultFragmentCount": 7,
+  "timePenaltySeconds": 60,
+  "theme": "nemesis"
+}

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090909">
+  <title>HUD — Escape Room</title>
+  <link rel="stylesheet" href="./css/theme.css">
+  <link rel="stylesheet" href="./css/hud.css">
+  <link rel="stylesheet" href="./css/effects.css">
+</head>
+<body>
+  <main class="hud" aria-label="Temporizador de partida">
+    <header class="hud__brand">
+      <div class="hud__identity">
+        <span class="hud__signal" id="connectionIndicator" aria-hidden="true"></span>
+        <div>
+          <span id="sessionName" class="hud__title">PROYECTO NÉMESIS</span>
+          <span class="hud__subtitle">EL CÓDIGO DE LOS SIETE</span>
+        </div>
+      </div>
+      <div class="hud__system">
+        <span>ESTADO DEL SISTEMA</span>
+        <strong id="stateHeader">ESPERA</strong>
+      </div>
+    </header>
+
+    <section class="hud__clock" aria-live="polite" aria-atomic="true">
+      <span class="hud__time-label">TIEMPO RESTANTE</span>
+      <div id="timeDisplay" class="hud__time">45:00</div>
+      <div id="stateDisplay" class="hud__state">Esperando al Game Master</div>
+    </section>
+
+    <section class="hud__progress-wrap" aria-label="Progreso del temporizador">
+      <div class="hud__progress-meta">
+        <span>PROGRESO TEMPORAL</span>
+        <span id="progressText">100%</span>
+      </div>
+      <div class="hud__progress">
+        <div id="progressBar" class="hud__progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"></div>
+      </div>
+    </section>
+
+    <footer class="hud__footer">
+      <span>NÉMESIS v2.0</span>
+      <button id="fullscreenButton" class="hud__fullscreen" type="button">Activar pantalla completa</button>
+      <span>ACCESO RESTRINGIDO</span>
+    </footer>
+  </main>
+  <script type="module" src="./js/controllers/hudController.js"></script>
+</body>
+</html>
