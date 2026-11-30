@@ -1,7 +1,7 @@
 [
   {
     "id": "nemesis_message_demo",
-    "name": "Mensaje de demostración",
+    "name": "Mensaje de advertencia",
     "type": "message",
     "fallbackText": "Acceso no autorizado.",
     "message": "NÉMESIS HA DETECTADO UNA ANOMALÍA",

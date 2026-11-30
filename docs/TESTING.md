@@ -42,7 +42,7 @@ Debe completarse con el navegador objetivo:
 ## Pendientes manuales de Fase 2
 
 - Seleccionar modo clásico y comprobar que `Iniciar evento` permanece deshabilitado.
-- Seleccionar modo inmersivo y comprobar que aparece `Mensaje de demostración` en el catálogo.
+- Seleccionar modo inmersivo y comprobar que aparece `Mensaje de advertencia` en el catálogo.
 - Iniciar el evento con el HUD abierto y comprobar el overlay sobre el HUD.
 - Confirmar que el reloj real continúa avanzando durante el overlay.
 - Esperar el timeout de 8 segundos y comprobar que el HUD vuelve a su estado normal.
