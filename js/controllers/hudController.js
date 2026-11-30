@@ -85,7 +85,7 @@ function render(now = Date.now()) {
 
   const remainingMs = remainingAt(displayed, now);
   const total = Math.max(1, displayed.initialDurationMs);
-  const percent = Math.max(0, Math.min(100, remainingMs / total * 100));
+  const percent = Math.max(0, Math.min(100, (1 - remainingMs / total * 100)));
   if (fakeCountdown) {
     const secondsLeft = Math.max(0, Math.ceil((fakeCountdown.endAt - now) / 1000));
     if (secondsLeft === 0) {
